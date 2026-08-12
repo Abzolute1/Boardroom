@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "kind": "logistic-regression",
+  "feature_layout": "[0] deficit_cp/1000 (mover POV, positive = worse); [1] ln1p(move_number); [2] ln1p(clock_remaining_s); [3..10] elo bracket one-hot (600-1000..2200+); plus per-bracket intercept bracket_bias[bracket]",
+  "weights": [
+    6.003490205113628,
+    -0.6779300575280213,
+    0.19875689339113417,
+    3.288388365014612,
+    -1.3495707229323939,
+    -0.602444725078446,
+    -0.17451270951077924,
+    -0.04571573514608894,
+    -0.055002584113347255,
+    -0.3670822997290124,
+    -0.6247632939377292
+  ],
+  "bias": -0.3758527137276489,
+  "bracket_bias": [
+    0.0,
+    -1.0107346039421827,
+    -1.9691626759686187,
+    -2.0969277349922777,
+    -1.4487927623940777,
+    -2.057456920583718,
+    -1.9358364151685237,
+    -1.8222119225447386
+  ],
+  "clock_impute_s": 120.0,
+  "consider_threshold_cp": 300,
+  "floor_deficit_cp": 200,
+  "trained_on": "lichess_db_standard_rated_2026-06"
+}

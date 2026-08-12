@@ -1,0 +1,37 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/lichess_2026_03_100k_full_run
+  reports_dir: ml/elo_estimator/reports/lichess_2026_03_100k_full_run
+
+data:
+  max_games: 100000
+  shard_size: 512
+  max_plies: 160
+
+filter:
+  min_plies: 20
+  time_control_policy: all_non_bullet
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  sequence_model: transformer
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  transformer_heads: 4
+  dropout: 0.15
+
+training:
+  batch_size: 128
+  epochs: 20
+  learning_rate: 0.0003
+  mixed_precision: true
+  num_workers: 4
+  early_stopping_patience: 5
+  shuffle: true
+  device: cuda

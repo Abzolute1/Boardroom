@@ -1,0 +1,33 @@
+data:
+  max_games: 1000
+  shard_size: 128
+  max_plies: 120
+  split:
+    train: 0.5
+    val: 0.25
+    test: 0.25
+    seed: 2
+    policy: hash_by_game
+
+filter:
+  min_plies: 6
+  time_control_policy: all_standard
+
+encoder:
+  max_plies: 120
+  use_clock: true
+
+model:
+  sequence_model: lstm
+  cnn_channels: 16
+  embedding_dim: 32
+  hidden_dim: 64
+  num_layers: 1
+  dropout: 0.1
+
+training:
+  batch_size: 16
+  epochs: 2
+  learning_rate: 0.001
+  mixed_precision: false
+  early_stopping_patience: 3

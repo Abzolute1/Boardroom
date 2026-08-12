@@ -1,0 +1,89 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/flagship4m_quality_pretrain_stream
+  reports_dir: ml/elo_estimator/reports/flagship4m_quality_pretrain_stream
+
+data:
+  input_files:
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-07.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-08.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-09.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-10.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-11.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2025-12.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2026-01.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2026-02.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2026-03.pgn.zst
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2026-04.pgn.zst
+  exclude_game_ids_files:
+    - ml/elo_estimator/data/eval_panels/flagship_pretrain_exclusions.json
+  max_plies: 160
+  pool_quotas:
+    blitz: 1500000
+    rapid: 1000000
+  split:
+    train: 0.9
+    val: 0.05
+    test: 0.05
+    seed: 4242
+    policy: hash_by_game
+
+filter:
+  min_plies: 30
+  max_plies: 160
+  max_rating_diff: 800
+  time_control_policy: accepted_benchmark
+  require_clock: true
+  min_clock_coverage: 0.75
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  version: elonet_v0.3_flagship_quality_scratch
+  sequence_model: transformer
+  cnn_channels: 64
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 4
+  transformer_heads: 8
+  dropout: 0.15
+  auxiliary_heads: true
+  per_move_rating_head: true
+  rating_band_head: true
+  move_policy_head: false
+
+training:
+  seed: 4242
+  batch_size: 96
+  learning_rate: 0.00003
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  mixed_precision: true
+  num_workers: 0
+  stream_shuffle_buffer_size: 8192
+  stream_log_interval_games: 50000
+  evaluate_initial_baseline: false
+  reset_optimizer_on_resume: false
+  loss: huber
+  huber_beta: 0.5
+  per_move_rating_loss_weight: 0.10
+  per_move_rating_target_only: true
+  rating_band_loss_weight: 0.05
+  move_policy_loss_weight: 0.0
+  move_policy_target_only: true
+  rating_band_bias_penalty: 0.1
+  rating_band_bias_min_count: 8
+  rating_band_loss_weights:
+    400-999: 1.05
+    1000-1399: 1.02
+    1400-1799: 1.0
+    1800-2199: 1.0
+    2200-2599: 1.15
+    2600+: 1.35
+  target_normalization:
+    mean: 1587.997077912556
+    std: 364.3084419962712
+  device: cuda

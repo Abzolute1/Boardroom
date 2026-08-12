@@ -1,0 +1,11 @@
+# Phase 3 pipeline dependencies (Python 3.13, venv at training/.venv)
+zstandard
+python-chess
+numpy
+pandas
+pyarrow
+psutil
+# torch installed separately with CUDA wheels:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+onnx
+onnxruntime-gpu

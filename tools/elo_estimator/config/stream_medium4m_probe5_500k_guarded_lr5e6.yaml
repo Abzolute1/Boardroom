@@ -1,0 +1,66 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/stream_medium4m_probe5_500k_guarded_lr5e6
+  reports_dir: ml/elo_estimator/reports/stream_medium4m_probe5_500k_guarded_lr5e6
+
+data:
+  input_files:
+    - ml/elo_estimator/data/raw/lichess_db_standard_rated_2026-03.pgn.zst
+  exclude_game_ids_files:
+    - ml/elo_estimator/data/eval_panels/frozen_gate_exclusions.json
+  max_games: 500000
+  skip_accepted_games: 1050000
+  max_plies: 160
+
+filter:
+  min_plies: 20
+  time_control_policy: all_non_bullet
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  version: elonet_v0.3_medium_aux
+  sequence_model: transformer
+  cnn_channels: 64
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 4
+  transformer_heads: 8
+  dropout: 0.15
+  auxiliary_heads: true
+  per_move_rating_head: true
+  rating_band_head: true
+  move_policy_head: false
+
+training:
+  batch_size: 96
+  learning_rate: 0.000005
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  mixed_precision: true
+  num_workers: 0
+  stream_shuffle_buffer_size: 4096
+  stream_log_interval_games: 50000
+  resume_from: ml/elo_estimator/checkpoints/stream_medium4m_probe3_100k_bias_control/best.pt
+  allow_partial_resume: true
+  reset_optimizer_on_resume: true
+  loss: huber
+  huber_beta: 0.5
+  per_move_rating_loss_weight: 0.20
+  per_move_rating_target_only: true
+  rating_band_loss_weight: 0.10
+  move_policy_loss_weight: 0.0
+  move_policy_target_only: true
+  rating_band_bias_penalty: 0.6
+  rating_band_bias_min_count: 4
+  rating_band_loss_weights:
+    400-999: 0.9
+    1000-1399: 0.95
+    1400-1799: 1.0
+    1800-2199: 1.2
+    2200-2599: 2.0
+    2600+: 3.0
+  device: cuda

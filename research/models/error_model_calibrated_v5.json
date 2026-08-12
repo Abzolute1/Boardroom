@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "source": "calibrated",
+  "dataset": "lichess_2026-06, top-up = max(0, human_d14 - sf_natural) (truth pass) | v5: delivery-corrected anchors (target / measured slope)",
+  "generatedAt": "2026-08-03T17:12:42.950663+00:00",
+  "eloProbAnchors": [
+    [
+      1100,
+      0.0
+    ],
+    [
+      1300,
+      0.0
+    ],
+    [
+      1500,
+      0.0
+    ],
+    [
+      1700,
+      0.0
+    ],
+    [
+      1900,
+      0.1152
+    ],
+    [
+      2100,
+      0.1569
+    ],
+    [
+      2300,
+      0.3074
+    ],
+    [
+      2400,
+      0.5
+    ]
+  ],
+  "tiers": {
+    "below1300": {
+      "minCp": 100,
+      "maxTypicalCp": 380,
+      "hardCapCp": null,
+      "exceedTypicalChance": 0.25,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u1600": {
+      "minCp": 100,
+      "maxTypicalCp": 340,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u1900": {
+      "minCp": 100,
+      "maxTypicalCp": 320,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u2100": {
+      "minCp": 100,
+      "maxTypicalCp": 320,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "elite": {
+      "minCp": 100,
+      "maxTypicalCp": 300,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    }
+  },
+  "natural_curve_uci_elo": {
+    "1320": 0.261,
+    "1900": 0.1767,
+    "2100": 0.1614,
+    "2400": 0.1162
+  },
+  "delivery_slope_measured": {
+    "1900": 0.1042,
+    "2100": 0.1402,
+    "2400": 0.0714
+  }
+}

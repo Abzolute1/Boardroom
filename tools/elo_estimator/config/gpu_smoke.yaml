@@ -1,0 +1,31 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/gpu_smoke
+  reports_dir: ml/elo_estimator/reports/gpu_smoke
+
+data:
+  max_plies: 160
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  sequence_model: transformer
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  transformer_heads: 4
+  dropout: 0.15
+
+training:
+  batch_size: 64
+  epochs: 1
+  learning_rate: 0.0003
+  mixed_precision: true
+  num_workers: 2
+  max_train_batches: 8
+  max_val_batches: 2
+  device: auto

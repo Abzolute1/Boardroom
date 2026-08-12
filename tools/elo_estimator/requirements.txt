@@ -1,0 +1,8 @@
+python-chess>=1.999
+zstandard>=0.22
+numpy>=1.26
+torch>=2.3
+PyYAML>=6.0
+tqdm>=4.66
+scikit-learn>=1.4
+pytest>=8.0

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "source": "calibrated",
+  "dataset": "lichess_2026-06",
+  "generatedAt": "2026-08-03T00:09:26Z",
+  "eloProbAnchors": [
+    [
+      1100,
+      0.2648
+    ],
+    [
+      1300,
+      0.2494
+    ],
+    [
+      1500,
+      0.2302
+    ],
+    [
+      1700,
+      0.2143
+    ],
+    [
+      1900,
+      0.1984
+    ],
+    [
+      2100,
+      0.1864
+    ],
+    [
+      2300,
+      0.1648
+    ]
+  ],
+  "tiers": {
+    "below1300": {
+      "minCp": 100,
+      "maxTypicalCp": 380,
+      "hardCapCp": null,
+      "exceedTypicalChance": 0.25,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u1600": {
+      "minCp": 100,
+      "maxTypicalCp": 340,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u1900": {
+      "minCp": 100,
+      "maxTypicalCp": 320,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "u2100": {
+      "minCp": 100,
+      "maxTypicalCp": 320,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    },
+    "elite": {
+      "minCp": 100,
+      "maxTypicalCp": 300,
+      "hardCapCp": 2000,
+      "exceedTypicalChance": 0.2,
+      "minRefutationDepth": 3,
+      "visibilityDepth": 10,
+      "verificationDepth": 18
+    }
+  }
+}

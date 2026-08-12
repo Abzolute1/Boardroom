@@ -1,0 +1,55 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/sf18_teacher_blend025_chunk6_probe
+  reports_dir: ml/elo_estimator/reports/sf18_teacher_blend025_chunk6_probe
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  version: elonet_v0.2_aux_sf18_teacher_blend025
+  sequence_model: transformer
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  transformer_heads: 4
+  dropout: 0.15
+  auxiliary_heads: true
+  per_move_rating_head: true
+  rating_band_head: true
+  move_policy_head: false
+
+training:
+  seed: 42
+  batch_size: 128
+  epochs: 31
+  learning_rate: 0.000002
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  mixed_precision: true
+  num_workers: 0
+  early_stopping_patience: 2
+  shuffle: true
+  resume_from: ml/elo_estimator/checkpoints/stream_chunk6_50k_arch_aux/best.pt
+  evaluate_resume_baseline: true
+  reset_optimizer_on_resume: true
+  loss: huber
+  huber_beta: 0.5
+  per_move_rating_loss_weight: 0.05
+  per_move_rating_target_only: true
+  rating_band_loss_weight: 0.03
+  move_policy_loss_weight: 0.0
+  move_policy_target_only: true
+  rating_band_bias_penalty: 0.03
+  rating_band_bias_min_count: 8
+  rating_band_loss_weights:
+    400-999: 1.0
+    1000-1399: 1.0
+    1400-1799: 1.0
+    1800-2199: 1.05
+    2200-2599: 1.15
+    2600+: 1.5
+  device: cuda

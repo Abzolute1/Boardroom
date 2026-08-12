@@ -1,0 +1,41 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/lichess_2026_03_300k_warmstart
+  reports_dir: ml/elo_estimator/reports/lichess_2026_03_300k_warmstart
+
+data:
+  max_games: 300000
+  shard_size: 512
+  max_plies: 160
+
+filter:
+  min_plies: 20
+  time_control_policy: all_non_bullet
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  sequence_model: transformer
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  transformer_heads: 4
+  dropout: 0.15
+
+training:
+  batch_size: 128
+  epochs: 40
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  mixed_precision: true
+  num_workers: 4
+  early_stopping_patience: 5
+  shuffle: true
+  resume_from: ml/elo_estimator/checkpoints/lichess_2026_03_200k_warmstart/best.pt
+  reset_optimizer_on_resume: true
+  evaluate_resume_baseline: true
+  device: cuda

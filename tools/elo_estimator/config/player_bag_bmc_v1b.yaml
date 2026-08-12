@@ -1,0 +1,42 @@
+paths:
+  checkpoints_dir: ml/elo_estimator/checkpoints/player_bag_bmc_v1b
+  reports_dir: ml/elo_estimator/reports/player_bag_bmc_v1b
+
+training:
+  seed: 43
+  epochs: 2
+  learning_rate: 0.000005
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  mixed_precision: true
+  reset_optimizer_on_resume: true
+  loss: huber
+  huber_beta: 0.5
+  balanced_mse_weight: 0.1
+  balanced_mse_noise_var: 0.5
+  rating_band_bias_penalty: 0.02
+  rating_band_bias_min_count: 2
+  rating_band_loss_weights:
+    400-999: 1.05
+    1000-1399: 1.0
+    1400-1799: 1.0
+    1800-2199: 1.0
+    2200-2599: 1.1
+    2600+: 1.25
+  player_bag_games_per_player:
+    - 2
+    - 3
+    - 5
+  player_bag_eval_game_counts:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 10
+  player_bag_players_per_batch: 12
+  player_bag_steps_per_epoch: 250
+  player_bag_loss_weight: 0.25
+  single_game_loss_weight: 1.0
+  player_bag_rating_balanced_batches: true
+  player_bag_eval_batch_size: 64
+  device: cuda

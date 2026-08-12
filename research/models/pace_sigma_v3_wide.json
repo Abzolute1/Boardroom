@@ -1,0 +1,51 @@
+{
+  "1000-1200": {
+    "sigma_pace": 0.012,
+    "pace_shift": 0.963,
+    "target_flag_rate": 0.1465,
+    "sim_flag_rate": 0.1564,
+    "players_simulated": 793
+  },
+  "1200-1400": {
+    "sigma_pace": 0.006,
+    "pace_shift": 0.902,
+    "target_flag_rate": 0.1386,
+    "sim_flag_rate": 0.1368,
+    "players_simulated": 797
+  },
+  "1400-1600": {
+    "sigma_pace": 0.0,
+    "pace_shift": 0.967,
+    "target_flag_rate": 0.133,
+    "sim_flag_rate": 0.1308,
+    "players_simulated": 841
+  },
+  "1600-1800": {
+    "sigma_pace": 0.012,
+    "pace_shift": 0.953,
+    "target_flag_rate": 0.1313,
+    "sim_flag_rate": 0.1344,
+    "players_simulated": 811
+  },
+  "1800-2000": {
+    "sigma_pace": 0.023,
+    "pace_shift": 1.0,
+    "target_flag_rate": 0.1315,
+    "sim_flag_rate": 0.1309,
+    "players_simulated": 833
+  },
+  "2000-2200": {
+    "sigma_pace": 0.0,
+    "pace_shift": 0.948,
+    "target_flag_rate": 0.1303,
+    "sim_flag_rate": 0.131,
+    "players_simulated": 786
+  },
+  "2200+": {
+    "sigma_pace": 0.0,
+    "pace_shift": 0.925,
+    "target_flag_rate": 0.1149,
+    "sim_flag_rate": 0.1201,
+    "players_simulated": 841
+  }
+}

@@ -1,0 +1,81 @@
+paths:
+  raw_dir: ml/elo_estimator/data/raw
+  processed_dir: ml/elo_estimator/data/processed
+  checkpoints_dir: ml/elo_estimator/checkpoints
+  reports_dir: ml/elo_estimator/reports
+
+data:
+  input_files: []
+  exclude_game_ids_files: []
+  output_name: null
+  max_games: null
+  shard_size: 512
+  max_plies: 160
+  split:
+    train: 0.8
+    val: 0.1
+    test: 0.1
+    seed: 42
+    policy: hash_by_game
+
+filter:
+  rated_only: true
+  standard_only: true
+  require_ratings: true
+  min_rating: 400
+  max_rating: 3500
+  min_plies: 20
+  max_plies: null
+  time_control_policy: all_non_bullet
+  reject_unknown_time_control: true
+  reject_provisional_ratings: true
+  exclude_terminations:
+    - Abandoned
+    - Rules infraction
+
+encoder:
+  version: board_v1_player_centric
+  max_plies: 160
+  use_clock: true
+  use_metadata: true
+  include_result: false
+  include_opponent_rating: false
+  opponent_rating_mean: 1500.0
+  opponent_rating_std: 500.0
+
+model:
+  version: elonet_v0.1
+  board_channels: 18
+  metadata_dim: 13
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 1
+  sequence_model: lstm
+  transformer_heads: 4
+  dropout: 0.1
+  auxiliary_heads: false
+  per_move_rating_head: false
+  rating_band_head: false
+  move_policy_head: false
+
+training:
+  seed: 42
+  batch_size: 32
+  epochs: 5
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  mixed_precision: false
+  num_workers: 0
+  early_stopping_patience: 5
+  checkpoint_every_epoch: true
+  resume_from: null
+  allow_partial_resume: false
+  reset_optimizer_on_resume: false
+  per_move_rating_loss_weight: 0.0
+  per_move_rating_target_only: true
+  rating_band_loss_weight: 0.0
+  move_policy_loss_weight: 0.0
+  move_policy_target_only: true
+  device: auto

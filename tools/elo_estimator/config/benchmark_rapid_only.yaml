@@ -1,0 +1,30 @@
+data:
+  max_games: 100000
+  shard_size: 512
+  max_plies: 160
+
+filter:
+  min_plies: 20
+  time_control_policy: rapid_only
+
+encoder:
+  max_plies: 160
+  use_clock: true
+  include_result: false
+  include_opponent_rating: false
+
+model:
+  sequence_model: transformer
+  cnn_channels: 32
+  embedding_dim: 64
+  hidden_dim: 128
+  num_layers: 2
+  transformer_heads: 4
+  dropout: 0.15
+
+training:
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.0003
+  mixed_precision: true
+  early_stopping_patience: 5
